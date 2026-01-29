@@ -1,0 +1,99 @@
+<div class="cosmos-dashboard">
+  <!-- HUD Header Background Effect -->
+  <div class="hud-scanline"></div>
+
+  <!-- Sidebar / Filter (HUD Left Panel) -->
+  <aside class="sidebar-hud glass-panel">
+    <div class="panel-header">
+      <div class="indicator"></div>
+      <h2>ศูนย์ข้อมูลอวกาศ</h2>
+    </div>
+
+    <div class="filters-group">
+      <label>หมวดหมู่การสำรวจ</label>
+      <div class="filter-buttons">
+        <button 
+          [class.active]="currentFilter() === 'All'" 
+          (click)="setFilter('All')">
+          <span class="btn-icon">▣</span> ทั้งหมด
+        </button>
+        <button 
+          [class.active]="currentFilter() === 'Planet'" 
+          (click)="setFilter('Planet')">
+          <span class="btn-icon">🪐</span> ดาวเคราะห์
+        </button>
+        <button 
+          [class.active]="currentFilter() === 'Star'" 
+          (click)="setFilter('Star')">
+          <span class="btn-icon">☀️</span> ดาวฤกษ์
+        </button>
+      </div>
+    </div>
+
+    <div class="terminal-box">
+      <div class="terminal-header">COMM_LOG: KNOWLEDGE_DB</div>
+      <div class="terminal-content">
+        <p>{{ randomFact() }}</p>
+      </div>
+      <button (click)="nextFact()" class="btn-terminal-refresh">อัปเดตข้อมูล ↻</button>
+    </div>
+  </aside>
+
+  <!-- Main Content (HUD Main View) -->
+  <main class="main-viewport">
+    <header class="view-header">
+      <div class="breadcrumb">SYSTEM / EXPLORER / DATABASE</div>
+      <h1>รายงานการสำรวจระบบสุริยะ</h1>
+      <div class="header-decoration"></div>
+    </header>
+
+    <div class="grid-layout">
+      <div *ngFor="let body of filteredBodies()" class="hud-card" [ngClass]="body.type.toLowerCase().replace(' ', '-')">
+        <div class="card-glitch"></div>
+        
+        <div class="card-visual">
+          <div class="id-tag">REF_{{ body.id.toUpperCase() }}</div>
+          <div class="planet-preview-wrapper">
+            <div class="realistic-planet" 
+                 [style.backgroundImage]="'url(\'' + encodeURL(getPlanetTexture(body.id)) + '\')'" 
+                 [style.boxShadow]="'0 0 30px ' + body.color + '66'">
+            </div>
+          </div>
+          <div class="type-badge">{{ body.type === 'Star' ? 'ดาวฤกษ์' : 'ดาวเคราะห์' }}</div>
+        </div>
+        
+        <div class="card-info">
+          <h2 class="body-name">{{ body.name }}</h2>
+          <p class="body-desc">{{ body.description }}</p>
+          
+          <div class="stats-hud">
+            <div class="stat-item">
+              <label>อุณหภูมิ</label>
+              <div class="val">{{ body.stats.temp }}</div>
+            </div>
+            <div class="stat-item">
+              <label>ขนาด</label>
+              <div class="val">{{ body.stats.diameter }}</div>
+            </div>
+            <div class="stat-item">
+              <label>บริวาร</label>
+              <div class="val">{{ body.stats.moons }}</div>
+            </div>
+          </div>
+
+          <button (click)="toggleFact(body.id)" class="hud-btn-toggle" [class.active]="showFactState()[body.id]">
+            {{ showFactState()[body.id] ? 'ปิดข้อมูลลับ' : 'ดูข้อมูลลับ' }}
+          </button>
+          
+          <div *ngIf="showFactState()[body.id]" class="fact-hud-reveal">
+            <ul class="fact-entries">
+              <li *ngFor="let fact of body.funFacts">
+                <span class="bullet">▶</span> {{ fact }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

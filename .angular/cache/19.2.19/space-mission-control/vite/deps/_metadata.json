@@ -1,0 +1,79 @@
+{
+  "hash": "35a32f93",
+  "configHash": "9f697d70",
+  "lockfileHash": "b08880e0",
+  "browserHash": "f760cd02",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "633da654",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "f5d6a77f",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "9c0c0612",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "c6230503",
+      "needsInterop": false
+    },
+    "three": {
+      "src": "../../../../../../node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "75a521ec",
+      "needsInterop": false
+    },
+    "three/examples/jsm/controls/OrbitControls.js": {
+      "src": "../../../../../../node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "file": "three_examples_jsm_controls_OrbitControls__js.js",
+      "fileHash": "383f6966",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "92d27e55",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "9e39a017",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-3PJ37V6O": {
+      "file": "chunk-3PJ37V6O.js"
+    },
+    "chunk-4FPKXBEE": {
+      "file": "chunk-4FPKXBEE.js"
+    },
+    "chunk-AAJ22RFP": {
+      "file": "chunk-AAJ22RFP.js"
+    },
+    "chunk-6CD2ACHB": {
+      "file": "chunk-6CD2ACHB.js"
+    },
+    "chunk-GBRXZKPL": {
+      "file": "chunk-GBRXZKPL.js"
+    },
+    "chunk-W6HDI7FK": {
+      "file": "chunk-W6HDI7FK.js"
+    },
+    "chunk-WDMUDEB6": {
+      "file": "chunk-WDMUDEB6.js"
+    }
+  }
+}
