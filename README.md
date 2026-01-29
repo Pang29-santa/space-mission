@@ -1,73 +1,62 @@
-# 🌌 Solar System Education Hub
+# 🌌 Space Mission Control (ศูนย์บัญชาการภารกิจอวกาศ)
 
-A visually stunning, interactive educational website exploring our Solar System. Built with **Angular 19 (Signals)** and **Pure CSS Art**.
+เว็บไซต์เพื่อการเรียนรู้ระบบสุริยะจักรวาลแบบโต้ตอบ (Interactive Education Hub) ที่มาพร้อมกับความสวยงามตระการตาและเทคโนโลยี AI สุดล้ำ
 
-![Project Preview](https://via.placeholder.com/800x450.png?text=Solar+System+Interactive+Hub)
-*(Replace with actual screenshot)*
+## ✨ ฟีเจอร์หลัก (Key Features)
 
-## 🚀 Features
+### 1. 🪐 ระบบสุริยะ 3 มิติ (3D Solar System Simulation)
+- จำลองระบบสุริยะด้วย **Three.js** ที่สวยงามและสมจริง
+- ดาวเคราะห์ทุกดวงหมุนรอบดวงอาทิตย์ด้วยความเร็วสัมพัทธ์ที่ถูกต้อง
+- รองรับการ Zoom เข้า/ออก และหมุนดูได้รอบทิศทาง 360 องศา
+- กราฟิกคุณภาพสูง แต่ปรับจูนให้ **กินทรัพยากรเครื่องน้อยที่สุด** (Low Resource Usage)
 
-- **Interactive Orbit Simulation**: Planets orbit the Sun at relative speeds (e.g., Mercury is fast, Neptune is slow).
-- **SVG Infographic Planets**: All celestial bodies are rendered using pure SVG and CSS gradients (no heavy image assets).
-- **Deep Space Atmosphere**: Animated twinkling stars and nebula background.
-- **Educational Data**: Click on any planet to reveal detailed stats (Temperature, Diameter, Moons, Fun Facts).
-- **Modern Tech Stack**: Uses Angular Standalone Components and Signals for high performance.
+### 2. 👩‍🚀 AI ผู้ช่วยอัจฉริยะ "อารียา" (Areeya AI Assistant)
+- แชทบอทอัจฉริยะที่พร้อมตอบทุกคำถามดาราศาสตร์
+- ขับเคลื่อนด้วย **Groq API (Llama 3)** ที่ประมวลผลไวมาก
+- **พูดโต้ตอบได้! (Text-to-Speech)**: อารียาจะอ่านคำตอบให้ฟังด้วยเสียงภาษาไทย
+- ทำงานบนฝั่ง **Client-side 100%** ไม่ต้องมี Server Backend ให้ยุ่งยาก
 
-## 🛠️ Technology Stack
+### 3. 🛸 แดชบอร์ดข้อมูล (Mission Dashboard)
+- แสดงข้อมูลเชิงลึกของดาวแต่ละดวง (อุณหภูมิ, ขนาด, ระยะห่าง)
+- ดีไซน์แบบ **Glassmorphism** ล้ำยุค (Sci-fi UI)
+- เกร็ดความรู้แบบสุ่มที่น่าสนใจ (Fun Facts)
 
-- **Framework**: Angular 19+ (Standalone Components)
-- **State Management**: Angular Signals (`signal`, `computed`)
-- **Styling**: SCSS/CSS3 (Grid, Flexbox, Keyframe Animations)
-- **Graphics**: Inline SVG & CSS Art
-- **Language**: TypeScript
+## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
 
-## 📂 Project Structure
+- **Frontend Framework**: Angular 19 (Standalone Components & Signals)
+- **3D Graphics**: Three.js
+- **Artificial Intelligence**: Groq API (Llama-3-70b)
+- **Voice Synthesis**: Web Speech API (Browser Native)
+- **Styling**: SCSS / CSS3 (Neon Glow & Futuristic Design)
 
-```
-src/
-├── app/
-│   ├── solar-system/           # Main Feature Component
-│   │   └── solar-system.component.ts  # Logic, Template, and Styles
-│   ├── solar-data.ts           # Planet Facts Database (JSON-like)
-│   ├── planet-assets.ts        # SVG Graphics for Planets
-│   ├── app.routes.ts           # Routing Config
-│   └── app.component.ts        # Root Container
-├── main.ts                     # Application Bootstrap
-└── index.html                  # HTML Entry Point
-```
+## 📦 การติดตั้งและใช้งาน (Installation)
 
-## 🔧 Setup & Run
+1. **Clone โปรเจกต์**
+   ```bash
+   git clone https://github.com/Pang29-santa/space-mission.git
+   cd space-mission
+   ```
 
-1.  **Clone/Open the project**
-    ```bash
-    cd space-mission
-    ```
+2. **ติดตั้ง Dependencies**
+   ```bash
+   npm install
+   ```
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+3. **ตั้งค่า API Key** (ถ้าต้องการแก้ key ใหม่)
+   - ไปที่ `src/environments/environment.ts`
+   - ใส่ Key ของคุณที่ `groqApiKey`
 
-3.  **Start the Server**
-    ```bash
-    npm start
-    ```
+4. **รันโปรเจกต์**
+   ```bash
+   npm start
+   ```
+   และเปิด Browser ไปที่ `http://localhost:4200`
 
-4.  **Explore**
-    Open your browser at `http://localhost:4200`
-
-## 🎨 Design System
-
-- **Font**: 'Rajdhani' (Body) & 'Orbitron' (Headers) - Sci-fi / Futuristic feel.
-- **Color Palette**: Deep Space Black (`#050505`), Neon Cyan (`#00ffff`), and Planet-specific gradients.
-- **Animations**: CSS `transform` and `keyframes` for smooth 60fps orbital mechanics.
-
-## 📚 Educational Content
-
-Data source includes:
-- **Sun**: The center star.
-- **Planets**: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
-- **Stats**: Distance from Sun, Diameter, Temperature, Day Length.
+## 🚀 การปรับแต่งประสิทธิภาพ (Performance Tuning)
+โปรเจกต์นี้ถูกจูนมาเพื่อให้ทำงานได้ลื่นไหลแม้บนเครื่องสเปคไม่สูง:
+- จำกัดเฟรมเรต 3D ไว้ที่ **30 FPS** เพื่อลดความร้อน GPU
+- ลดความละเอียด Polygon ของโมเดลดาวเคราะห์ลง
+- ใช้การเรนเดอร์แบบ 1:1 Pixel Ratio
 
 ---
-*Created by Antigravity AI - 2026*
+*Developed with ❤️ for space lovers.*
